@@ -1,0 +1,18 @@
+{
+  "algorithm": "Double DQN",
+  "seed": 73,
+  "rounds": 146,
+  "training_episodes": 5840,
+  "gradient_updates": 10463,
+  "architecture": [
+    9,
+    48,
+    48,
+    14
+  ],
+  "training_seed_range": [
+    0,
+    74999
+  ],
+  "discount": 0.91
+}

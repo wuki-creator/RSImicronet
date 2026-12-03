@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+cluster_data/
+.pytest_cache/
+*.sqlite3*
+.env

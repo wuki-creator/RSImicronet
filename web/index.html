@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f4f8">
+  <title>Islet Flow Lab · 胰岛微流控闭环实验台</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>ISLET<span class="brand-secondary"> FLOW LAB</span></span>
+      </a>
+      <nav aria-label="工作台导航">
+        <a href="#experiment" class="nav-primary">实验台</a>
+        <a href="/cluster.html">18 芯片集群</a>
+        <a href="/recovery.html">功能恢复</a>
+        <a href="#validation">验证</a>
+        <a href="#model">模型与文献</a>
+      </nav>
+      <span class="connection" id="connection"><i></i>连接模拟后端</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section id="experiment" class="intro">
+      <div>
+        <p class="eyebrow"><span class="ruler"></span> ISLET-ON-CHIP / CLOSED LOOP</p>
+        <h1>胰岛微流控闭环实验台</h1>
+        <p class="intro-copy">用模拟 CMOS 钙影像驱动气动阀，对比胰岛 β 细胞的闭环与固定配方响应。</p>
+      </div>
+      <div class="scope"><span class="scope-icon">∿</span><div><strong>模拟验证</strong><span>归一化细胞读出</span></div></div>
+    </section>
+
+    <div class="workbench">
+      <section class="card chip-card" aria-labelledby="chip-title">
+        <div class="chip-header">
+          <div><span class="chip-caption">PNEUMATIC MICROFLUIDICS</span><h2 id="chip-title">芯片流路与影像反馈</h2></div>
+          <span class="phase-tag" id="phase">载入实验</span>
+        </div>
+        <canvas id="chip" aria-label="三路进液、计量阀、混合器、胰岛培养腔与模拟 CMOS 影像的动态示意">
+          三路进液经软膜阀和混合器进入胰岛培养腔。模拟 CMOS 影像回传控制器。
+        </canvas>
+        <div class="chip-readings">
+          <div class="read-time"><span>时间</span><strong id="current-time">00:00</strong></div>
+          <div><span>培养腔葡萄糖</span><strong id="current-glucose">--</strong></div>
+          <div><span>模拟钙影像</span><strong id="current-cmos">--</strong></div>
+          <div><span>分泌代理</span><strong id="current-insulin">--</strong></div>
+        </div>
+        <div class="playback">
+          <button id="play" class="button-play" type="button" aria-label="播放仿真" disabled>▶</button>
+          <input type="range" id="timeline" min="0" max="216" value="0" step="1" aria-label="仿真时间轴" disabled>
+          <span id="time-range">00:00 / 18:00</span>
+        </div>
+      </section>
+
+      <aside class="card setup" aria-labelledby="setup-title">
+        <div class="setup-heading">
+          <h2 id="setup-title">实验设置</h2>
+          <span class="setting-type">配对对照</span>
+        </div>
+        <form id="experiment-form">
+          <label for="scenario">扰动场景</label>
+          <select id="scenario" name="scenario" disabled>
+            <option value="combined">复合扰动</option>
+          </select>
+          <p class="field-description" id="scenario-description">第 7 分钟起，灌流减慢且葡萄糖敏感性下降。</p>
+          <div class="field-label"><label for="target">刺激阶段钙活动目标</label><output id="target-value" for="target">0.66</output></div>
+          <input id="target" name="target" type="range" min="0.48" max="0.78" step="0.01" value="0.66">
+          <div class="range-labels"><span>0.48</span><span>归一化</span><span>0.78</span></div>
+          <label for="seed" class="seed-label">随机种子
+            <input id="seed" name="seed" type="number" inputmode="numeric" min="0" max="2147483647" value="91023" required>
+          </label>
+          <div class="setup-line"></div>
+          <div class="run-description"><span>18 分钟模拟时长</span><span>15 秒阀决策间隔</span></div>
+          <button id="run" type="submit" class="primary-button" disabled>运行对照实验 <span aria-hidden="true">→</span></button>
+          <p id="run-status" class="form-status" role="status" aria-live="polite">正在连接后端…</p>
+        </form>
+      </aside>
+    </div>
+
+    <section class="metric-grid" aria-label="当前运行的评估指标">
+      <div class="metric"><span>扰动期钙追踪误差</span><strong id="single-mae">--</strong><small id="single-baseline">固定配方 --</small></div>
+      <div class="metric"><span>钙活动达标时间</span><strong id="single-band">--</strong><small>稳态时间窗，目标 ±0.08</small></div>
+      <div class="metric"><span>刺激期钙活动上升</span><strong id="single-rise">--</strong><small>相对刺激前</small></div>
+      <div class="metric"><span>洗脱后钙活动回落</span><strong id="single-wash">--</strong><small>相对扰动后刺激期</small></div>
+    </section>
+
+    <section class="card response" aria-labelledby="response-title">
+      <div class="section-header">
+        <div><h2 id="response-title">响应曲线</h2><p>相同参数和噪声下的 Double DQN 闭环与标称固定配方</p></div>
+        <button type="button" id="export" class="secondary-button" disabled>下载 CSV <span aria-hidden="true">↓</span></button>
+      </div>
+      <div class="chart-bar">
+        <div class="chart-tabs" role="group" aria-label="曲线指标">
+          <button data-signal="calcium" aria-pressed="true">钙活动</button>
+          <button data-signal="insulin" aria-pressed="false">分泌代理</button>
+          <button data-signal="glucose" aria-pressed="false">培养腔葡萄糖</button>
+          <button data-signal="incretin" aria-pressed="false">GLP-1 输入</button>
+        </div>
+        <div class="chart-legend" aria-label="曲线图例">
+          <span><i class="legend-closed"></i>闭环</span>
+          <span><i class="legend-open"></i>固定配方</span>
+          <span id="legend-target"><i class="legend-target"></i>目标</span>
+        </div>
+      </div>
+      <div class="plot-wrap">
+        <canvas id="plot" tabindex="0" aria-label="响应时间序列。点击选择时间，左右方向键移动一个采样点。">在曲线中比较闭环、固定配方和目标。</canvas>
+        <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+      </div>
+    </section>
+
+    <section id="validation" class="card validation" aria-labelledby="validation-title">
+      <div class="section-header">
+        <div><h2 id="validation-title">独立种子验证</h2><p>目标 0.66，五种场景，每种 12 对仿真。指标来自第 8:40 至第 13 分钟。</p></div>
+        <p class="validation-score" id="validation-score" aria-live="polite">正在评估…</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">场景</th><th scope="col">闭环误差</th><th scope="col">固定配方误差</th><th scope="col">闭环更低</th><th scope="col">响应方向通过</th></tr></thead>
+          <tbody id="validation-rows"></tbody>
+        </table>
+      </div>
+      <p class="table-note">响应判据按模型的钙活动上升、洗脱回落及分泌代理上升判定。通过数是仿真次数。误差为归一化钙活动的平均绝对误差。</p>
+    </section>
+
+    <section id="model" class="card model" aria-labelledby="model-title">
+      <div class="section-header"><div><h2 id="model-title">模型与文献</h2><p>机制依据、控制接口与验证边界</p></div></div>
+      <div class="model-columns">
+        <div>
+          <h3>模型如何计算</h3>
+          <p>三路阀按计量周期配比。输运延迟和混合决定培养腔输入。葡萄糖激活以 S 形曲线近似，GLP-1 模拟为葡萄糖依赖的放大项。</p>
+          <p>控制器读取有噪声和漂移的模拟钙荧光、历史阀指令和流量。分泌代理根据模型计算，实际胰岛素需独立检测。</p>
+          <p id="training-summary"></p>
+        </div>
+        <div>
+          <h3>原始研究</h3>
+          <ul id="sources"></ul>
+        </div>
+      </div>
+      <p class="model-boundary">参数用于验证仿真内的可控性，来自机制假设和合成扰动，仍需用实测的流路换液时间、钙影像和胰岛素时间序列进行校准与验证。</p>
+    </section>
+    <footer>ISLET FLOW LAB <span>本地研究仿真</span><a href="/docs">后端 API</a></footer>
+  </main>
+</body>
+</html>

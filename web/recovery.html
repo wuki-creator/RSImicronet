@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>胰岛功能恢复 · Islet Flow Lab</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/recovery.css">
+  <script src="/recovery.js" type="module"></script>
+</head>
+<body>
+  <header class="site-header"><div class="header-content">
+    <a class="brand" href="/">ISLET<span class="brand-secondary"> FLOW LAB</span></a>
+    <nav aria-label="工作台导航"><a href="/">实验台</a><a href="/cluster.html">18 芯片集群</a><a href="/recovery.html" class="nav-primary" aria-current="page">功能恢复</a></nav>
+  </div></header>
+  <main class="recovery-page">
+    <section class="intro">
+      <div><h1>胰岛功能恢复仿真</h1><p class="intro-copy">用模拟 CMOS 影像更新气动阀策略，观察干预与洗脱后的两相分泌代理。</p></div>
+      <div class="scope"><span class="scope-icon">∿</span><div><strong>合成数据</strong><span>R0 单观察腔</span></div></div>
+    </section>
+    <form id="recovery-form" class="card recovery-form">
+      <label>损伤场景<select name="scenario" id="recovery-scene">
+        <option value="reversible">可逆功能障碍</option><option value="persistent">持续损伤</option><option value="loss">活细胞量减少</option>
+      </select></label>
+      <label>随机种子<input type="number" name="seed" id="recovery-seed" min="0" max="2147483647" value="91000" required></label>
+      <button id="recovery-run" class="primary-button" type="submit" disabled>重放仿真</button>
+      <p id="recovery-status" role="status" aria-live="polite">正在载入模型…</p>
+    </form>
+    <div class="recovery-workspace">
+      <section class="card recovery-card" aria-labelledby="recovery-response-title">
+        <div class="section-header">
+          <div><h2 id="recovery-response-title">分泌功能轨迹</h2><p>同一种子配对 · 第 6 至 8 天洗脱</p></div>
+          <label class="recovery-inline">读出<select id="recovery-phase"><option value="0">第一相</option><option value="1">第二相</option></select></label>
+        </div>
+        <canvas id="recovery-response" class="recovery-chart" aria-label="模拟分泌代理的配对时间序列"></canvas>
+        <div id="recovery-legend" class="recovery-legend"></div>
+        <p id="recovery-endpoint" class="table-note" aria-live="polite"></p>
+      </section>
+      <section class="card recovery-card camera-card" aria-labelledby="camera-title">
+        <div class="section-header"><div><h2 id="camera-title">模拟 CMOS 影像</h2><p>荧光前向模型 · 统一显示范围</p></div></div>
+        <div class="frame-controls">
+          <label>分组<select id="camera-arm"><option value="adaptive">自适应更新</option><option value="healthy">健康参照</option><option value="vehicle">损伤载体</option><option value="amplifier">急性放大 A</option><option value="matched">等暴露调序</option></select></label>
+          <label>显示<select id="camera-mode"><option value="corrected">校正帧</option><option value="raw12">12 位原始帧</option></select></label>
+        </div>
+        <div class="frame-pair">
+          <figure><canvas width="160" height="160" id="camera-before" aria-label="干预前模拟 CMOS 帧"></canvas><figcaption>干预前</figcaption></figure>
+          <figure><canvas width="160" height="160" id="camera-after" aria-label="选定时点模拟 CMOS 帧"></canvas><figcaption id="camera-day-label">第 8 天</figcaption></figure>
+        </div>
+        <input id="camera-day" type="range" min="0" max="8" value="8" step="1" aria-label="选择模拟观察天数">
+        <p id="camera-qc" class="table-note"></p>
+      </section>
+    </div>
+    <section class="card recovery-card" aria-labelledby="hydro-title">
+      <div class="section-header">
+        <div><h2 id="hydro-title">R0 芯片流体动力学</h2><p>矩形流道层流解析解与培养腔换液模型</p></div>
+        <label class="recovery-inline">流量<select id="recovery-flow"><option value="2">2 µL/min</option><option value="4" selected>4 µL/min</option><option value="6">6 µL/min</option></select></label>
+      </div>
+      <div class="recovery-fluid-grid">
+        <figure><canvas id="flow-section" width="400" height="170" aria-label="矩形通道速度截面"></canvas><figcaption id="flow-scale">矩形主通道速度</figcaption></figure>
+        <figure><canvas id="flow-tracer" class="recovery-chart" aria-label="入口脉冲与培养腔示踪剂浓度"></canvas><figcaption>虚线为入口。蓝线和绿线为两条支路的到腔浓度。</figcaption></figure>
+      </div>
+      <p id="flow-summary" class="table-note" aria-live="polite"></p>
+    </section>
+    <section class="card recovery-card" aria-labelledby="holdout-title">
+      <div class="section-header"><div><h2 id="holdout-title">封存测试与模型更新</h2><p id="recovery-holdout-label"></p></div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>比较组</th><th>干预末第一相</th><th>洗脱第一相</th><th>洗脱第二相</th><th>存活代理</th><th>恢复判据</th></tr></thead>
+        <tbody id="recovery-holdout"></tbody>
+      </table></div>
+      <p id="recovery-model-summary" class="table-note"></p>
+      <div class="frame-pair predictor-pair">
+        <figure><canvas width="120" height="120" id="prediction-frame" aria-label="下一帧的模型预测"></canvas><figcaption>第 1 天预测均值</figcaption></figure>
+        <figure><canvas width="120" height="120" id="prediction-target" aria-label="合成下一帧参照"></canvas><figcaption>第 1 天仿真参照</figcaption></figure>
+      </div>
+      <p class="table-note">两相读出均相对于配对健康参照。恢复需同时通过两相分泌、存活、相对受损基线改善和成像质控。候选 A、B 为无量纲动作，B 的持续作用来自场景假设。</p>
+    </section>
+    <footer><a href="/">返回原实验台</a><a href="/docs">后端 API</a></footer>
+  </main>
+</body>
+</html>

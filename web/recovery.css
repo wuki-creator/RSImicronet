@@ -1,0 +1,29 @@
+.recovery-page { max-width: 1220px; }
+.recovery-form { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; padding: 15px 20px; margin-bottom: 16px; }
+.recovery-form label, .frame-controls label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.recovery-page select, .recovery-form input[type=number] { padding: 7px 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); background: #f8fbff; }
+.recovery-form .primary-button { width: auto; padding: 8px 15px; min-height: 36px; border-radius: 6px; }
+.recovery-form input[type=number] { width: 112px; font-family: var(--mono); }
+.recovery-form p { font-size: 12px; color: var(--muted); margin: 0 0 5px; }
+.recovery-workspace { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(270px, 1fr); gap: 16px; }
+.recovery-card { padding: 17px 20px; margin-bottom: 16px; }
+.recovery-inline { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.recovery-chart { display: block; width: 100%; height: 230px; margin-top: 11px; }
+.recovery-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: var(--muted); }
+.recovery-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.recovery-legend i { width: 14px; height: 2px; background: var(--trace); }
+.camera-card { background: var(--navy); color: #e4f0fc; border-color: #142840; }
+.camera-card .section-header p, .camera-card .table-note, .camera-card label, .camera-card figcaption { color: #adbfda; }
+.camera-card select { color: #e4f0fc; background: #182e4a; border-color: #314660; }
+.frame-controls { display: flex; gap: 8px; margin: 12px 0; }
+.frame-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.frame-pair figure, .recovery-fluid-grid figure { margin: 0; min-width: 0; }
+.frame-pair canvas { display: block; border-radius: 6px; width: 100%; height: auto; border: 1px solid #253c57; image-rendering: pixelated; }
+.frame-pair figcaption, .recovery-fluid-grid figcaption { margin-top: 4px; font-size: 11px; color: var(--muted); }
+#camera-day { width: 100%; margin-top: 12px; accent-color: var(--cyan); }
+.recovery-fluid-grid { display: grid; grid-template-columns: minmax(180px, .7fr) minmax(0, 1.3fr); align-items: end; gap: 16px; margin-top: 11px; }
+#flow-section { display: block; width: 100%; height: auto; border-radius: 6px; }
+.predictor-pair { max-width: 270px; margin-top: 11px; }
+.recovery-page td { font-variant-numeric: tabular-nums; }
+@media (max-width: 800px) { .recovery-workspace, .recovery-fluid-grid { grid-template-columns: minmax(0, 1fr); } .frame-pair { max-width: 380px; } }
+@media (max-width: 480px) { .recovery-card, .recovery-form { padding: 12px; } .recovery-inline { align-items: flex-start; flex-direction: column; gap: 2px; } }

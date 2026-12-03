@@ -1,0 +1,63 @@
+{
+  "rows": [
+    {
+      "scenario": "combined",
+      "label": "复合扰动",
+      "n": 12,
+      "closed_mae": 0.04472,
+      "open_mae": 0.14703,
+      "better": 11,
+      "direction_pass": 12
+    },
+    {
+      "scenario": "nominal",
+      "label": "标准灌流",
+      "n": 12,
+      "closed_mae": 0.04731,
+      "open_mae": 0.04747,
+      "better": 5,
+      "direction_pass": 12
+    },
+    {
+      "scenario": "flow",
+      "label": "灌流下降",
+      "n": 12,
+      "closed_mae": 0.08976,
+      "open_mae": 0.04778,
+      "better": 1,
+      "direction_pass": 12
+    },
+    {
+      "scenario": "sensitivity",
+      "label": "敏感性下降",
+      "n": 12,
+      "closed_mae": 0.05076,
+      "open_mae": 0.17575,
+      "better": 12,
+      "direction_pass": 12
+    },
+    {
+      "scenario": "delay",
+      "label": "流路滞后增加",
+      "n": 12,
+      "closed_mae": 0.05626,
+      "open_mae": 0.06025,
+      "better": 3,
+      "direction_pass": 12
+    }
+  ],
+  "total": 60,
+  "seed_range": [
+    96001,
+    96060
+  ],
+  "target": 0.66,
+  "thresholds": {
+    "calcium_rise": 0.15,
+    "calcium_washout": 0.12,
+    "insulin_rise": 0.1
+  },
+  "direction_pass": 60,
+  "mean_closed": 0.05776,
+  "mean_open": 0.09566
+}

@@ -1,0 +1,11 @@
+* text=auto
+*.py text eol=lf
+*.csv text eol=lf
+*.md text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.pt binary
+*.npz binary
+*.png binary
+*.pdf binary
+*.gif binary

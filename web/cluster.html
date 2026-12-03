@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f5f5">
+  <title>18 芯片数字孪生 · Islet Flow Lab</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/cluster.css?v=3">
+  <link rel="stylesheet" href="/cluster_scene.css?v=flow2">
+  <script type="importmap">{"imports":{"three":"/vendor/three-0.180.0/three.module.min.js"}}</script>
+  <script src="/cluster.js?v=flow3" type="module"></script>
+</head>
+<body class="twin-app">
+  <header class="mast">
+    <a class="twin-brand" href="#scene" aria-label="Islet Flow Lab 实验室"><span class="brand-glyph" aria-hidden="true"><i></i><i></i><i></i></span><span>ISLET FLOW LAB<small>胰岛微流控</small></span></a>
+    <span id="service" class="service" role="status">连接中</span>
+  </header>
+  <div class="twin-shell">
+    <aside class="sidebar"><nav class="side-links" aria-label="数字孪生工作台">
+      <a href="#scene" data-view="scene"><i class="nav-icon scene-icon" aria-hidden="true"></i>实验室</a>
+      <a href="#tasks" data-view="tasks"><i class="nav-icon tasks-icon" aria-hidden="true"></i>任务</a>
+      <a href="#results" data-view="results"><i class="nav-icon results-icon" aria-hidden="true"></i>结果</a>
+      <a href="#samples" data-view="samples"><i class="nav-icon samples-icon" aria-hidden="true"></i>样本</a>
+    </nav></aside>
+    <main class="twin-main" id="workspace">
+      <div id="page-heading"></div>
+      <div id="notice" role="status" aria-live="polite" hidden></div>
+      <div id="page"><div class="panel loading">正在载入集群配置…</div></div>
+    </main>
+  </div>
+</body>
+</html>
