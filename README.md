@@ -4,6 +4,8 @@ An executable, 18-position microfluidic islet simulator with optical feedback, a
 
 **Research article** · [Read online](paper/manuscript.md) · [Download PDF](paper/RSImicronet.pdf) · [Per-seed and per-update data](paper/results)
 
+**Hardware and project plan** · [Six-channel valve driver, KiCad board and wiring](hardware/fabrication/01_PCB/) · [项目研发计划书](docs/project-plan.md) · [计划书 PDF](docs/project-plan.pdf) · [广东侧研究论证技术节选](docs/proposal-excerpts.md)
+
 The study asks whether feedback contributes to post-washout function beyond delivering a modeled intervention. Across 192 virtual preparations, the nominal adaptive policy improved the phase-1 proxy relative to vehicle. Reversing its delivered sequence gave the same or slightly higher mean response. Removing the repair mechanism made all three vehicle contrasts negative. Across 54 rack configurations, 46/162 local updates passed the release gate. The largest absolute change in mean washout function on a common audit panel was below 0.002. These results characterize the simulator and its evaluation design. Empirical validation requires calibrated exposure and independently measured secretion.
 
 ![Animation of the virtual laboratory rack and simulated control traces](media/rack-demo.gif)

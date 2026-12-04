@@ -1,0 +1,4 @@
+14 copper nets continuous in geometric routing model.
+Minimum checked trace/via spacing to foreign copper: 0.320 mm.
+Scope: physical copper centerline geometry, through-holes, vias and edge clearances.
+Pending: native KiCad DRC/ERC, footprints, assembly fit and electrical bench check.

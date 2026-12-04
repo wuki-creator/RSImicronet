@@ -1,0 +1,11 @@
+{
+  "board_mm": [
+    82,
+    59
+  ],
+  "nets": 14,
+  "trace_segments": 171,
+  "vias": 9,
+  "nominal_grid_clearance_mm": 0.25,
+  "formal_kicad_erc_drc": "pending vendor review"
+}
